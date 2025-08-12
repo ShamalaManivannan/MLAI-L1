@@ -1,0 +1,3 @@
+Regression= Use of infinite values not a single e.g Weather Prediction and Stock Prediction
+Recommendation=Use of the past behaviour of the user and linking it for the users liking e.g Movie Recommendation 
+Classification= Use of finite values like a set of numbers or Cat and Dog 
