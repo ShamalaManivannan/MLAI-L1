@@ -1,52 +1,53 @@
-#Linear Regression
-#m = sum((xi-mean(x)) * (yi-mean(y))) / sum((xi – mean(x))^2)
-#c = mean(y) – m * mean(x)
 
-x = [1,2,3,4,5]
-y = [1,3,2,3,5]
+x = [1,2,3,4,5,6,7,8,9,10]
+y = [4,5,6,7,8,9,10,11,12,13]
 
-#Finding Mean values:
+def findMean(e):
+    return sum(e)/len(e)
 
-def findMean(a):
-    return sum(a)/len(a)
 
-meanX = findMean(x)
-meanY = findMean(y)
+Xmean = findMean(x)
+Ymean = findMean(y)
 
-print("Mean X:", meanX)
-print("Mean Y:", meanY)
+print("Mean of x", Xmean)
+print("Mean of y:", Ymean)
 
-#Manually:
-
-num = 0
-den = 0
+Num = 0
+Den = 0
 
 for i in range(len(x)):
-    num = num + ((x[i] - meanX) * (y[i] - meanY))
-    den = den + pow((x[i] - meanX), 2)
+    num = Num + ((x[i] - Xmean) * (y[i] - Ymean))
+    den = Den + pow((x[i] - Xmean), 2)
 
-#Gradient
-m = num/den
+
+m = round(num/den,1)
 print("Manually finding values for m and c:")
 print("m =", m)
 
-#Y-intercept
-c = round(meanY - m * meanX,1)
+c = round(Ymean - m * Xmean,1)
 print("c =", c)
 
-
-#Through ML Algorithm:
 import numpy as np
 from sklearn.linear_model import LinearRegression
 
-X = np.array([[1],[2],[3],[4],[5]])
-Y = np.array([[1],[3],[2],[3],[5]])
+greg = LinearRegression()
 
-reg = LinearRegression()
+X = np.array([[1],[2],[3],[4],[5],[6],[7],[8],[9],[10]])
+Y = np.array([[4],[5],[6],[7],[8],[9],[10],[11],[12],[13]])
 
-reg=reg.fit(X,Y)
+reg=greg.fit(X,Y)
 
-#Finding Gradient and Y-intercept:
 print("Finding values for m and c through ML algo:")
 print("m =", reg.coef_)
 print("c =", reg.intercept_)
+
+#drawing graph:
+
+import matplotlib.pyplot as plt
+
+plt.plot(x,y,"b-", label = f'y = {m}x + {c}', linewidth = 4)
+plt.xlabel("X-axis")
+plt.ylabel("Y-axis")
+plt.title("Equation Graph")
+plt.legend()
+plt.show()
